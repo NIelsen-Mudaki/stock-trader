@@ -1,0 +1,170 @@
+<!-- src/app/components/market-data/market-data.component.html -->
+<div class="market-data-container">
+  <div class="market-header">
+    <h1>NSE Market Data</h1>
+    <p>Real-time stock prices and market analysis for Nairobi Securities Exchange</p>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-section">
+    <form [formGroup]="searchForm" (ngSubmit)="searchStocks()" class="search-form">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search Stocks</mat-label>
+        <input matInput formControlName="searchQuery" placeholder="Enter stock symbol or company name">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+      <button mat-raised-button color="primary" type="submit">Search</button>
+    </form>
+  </div>
+
+  <div class="market-content">
+    <!-- Stocks List -->
+    <div class="stocks-list-section">
+      <h2>Available Stocks</h2>
+      
+      <div class="loading-spinner" *ngIf="isLoading">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+
+      <div class="stocks-table" *ngIf="!isLoading">
+        <table mat-table [dataSource]="stocks" class="mat-elevation-z1">
+          
+          <!-- Symbol Column -->
+          <ng-container matColumnDef="symbol">
+            <th mat-header-cell *matHeaderCellDef>Symbol</th>
+            <td mat-cell *matCellDef="let stock">
+              <div class="stock-symbol" (click)="selectStock(stock)">
+                <strong>{{ stock.symbol }}</strong>
+                <span class="company-name">{{ stock.company_name }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Price Column -->
+          <ng-container matColumnDef="price">
+            <th mat-header-cell *matHeaderCellDef>Price</th>
+            <td mat-cell *matCellDef="let stock">
+              <div class="price-display">
+                <span class="current-price">KES {{ stock.current_price | number:'1.2-2' }}</span>
+                <span class="price-change" [class]="getChangeColor(stock.percent_change || 0)">
+                  {{ (stock.percent_change || 0) >= 0 ? '+' : '' }}{{ stock.percent_change | number:'1.2-2' }}%
+                </span>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Sector Column -->
+          <ng-container matColumnDef="sector">
+            <th mat-header-cell *matHeaderCellDef>Sector</th>
+            <td mat-cell *matCellDef="let stock">{{ stock.sector || 'N/A' }}</td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let stock">
+              <button mat-icon-button color="primary" (click)="selectStock(stock)" matTooltip="View Details">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['symbol', 'price', 'sector', 'actions']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['symbol', 'price', 'sector', 'actions'];"></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Stock Details -->
+    <div class="stock-details-section" *ngIf="selectedStock">
+      <div class="details-header">
+        <h2>{{ selectedStock.symbol }} - {{ selectedStock.company_name }}</h2>
+        <span class="sector-badge">{{ selectedStock.sector }}</span>
+      </div>
+
+      <mat-tab-group>
+        <!-- Price Chart Tab -->
+        <mat-tab label="Price Chart">
+          <div class="chart-container">
+            <div *ngIf="historicalData.length > 0; else noChartData" class="chart-wrapper">
+              <canvas baseChart
+                [data]="lineChartData"
+                [options]="lineChartOptions"
+                [type]="lineChartType">
+              </canvas>
+            </div>
+            <ng-template #noChartData>
+              <div class="no-data">
+                <mat-icon>show_chart</mat-icon>
+                <p>No historical data available</p>
+              </div>
+            </ng-template>
+          </div>
+        </mat-tab>
+
+        <!-- Predictions Tab -->
+        <mat-tab label="AI Predictions">
+          <div class="predictions-container">
+            <div *ngIf="predictions.length > 0; else noPredictions" class="predictions-list">
+              <div *ngFor="let prediction of predictions" class="prediction-card">
+                <div class="prediction-header">
+                  <span class="horizon">{{ prediction.prediction_horizon | uppercase }} Prediction</span>
+                  <span class="confidence">Confidence: {{ (prediction.confidence_score * 100) | number:'1.0-0' }}%</span>
+                </div>
+                <div class="prediction-body">
+                  <div class="predicted-price">
+                    KES {{ prediction.predicted_price | number:'1.2-2' }}
+                  </div>
+                  <div class="trend" [class]="getTrendColor(prediction.trend_direction)">
+                    <mat-icon>{{ getTrendIcon(prediction.trend_direction) }}</mat-icon>
+                    {{ prediction.trend_direction | titlecase }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ng-template #noPredictions>
+              <div class="no-data">
+                <mat-icon>psychology</mat-icon>
+                <p>No predictions available for this stock</p>
+              </div>
+            </ng-template>
+          </div>
+        </mat-tab>
+
+        <!-- Stock Info Tab -->
+        <mat-tab label="Stock Info">
+          <div class="info-container">
+            <div class="info-grid">
+              <div class="info-item">
+                <label>Company Name</label>
+                <span>{{ selectedStock.company_name }}</span>
+              </div>
+              <div class="info-item">
+                <label>Sector</label>
+                <span>{{ selectedStock.sector || 'N/A' }}</span>
+              </div>
+              <div class="info-item">
+                <label>Industry</label>
+                <span>{{ selectedStock.industry || 'N/A' }}</span>
+              </div>
+              <div class="info-item">
+                <label>Market Cap</label>
+                <span>{{ selectedStock.market_cap ? ('KES ' + (selectedStock.market_cap | number)) : 'N/A' }}</span>
+              </div>
+              <div class="info-item">
+                <label>Current Price</label>
+                <span>KES {{ selectedStock.current_price | number:'1.2-2' }}</span>
+              </div>
+              <div class="info-item">
+                <label>Today's Change</label>
+                <span [class]="getChangeColor(selectedStock.percent_change || 0)">
+                  {{ (selectedStock.percent_change || 0) >= 0 ? '+' : '' }}{{ selectedStock.percent_change | number:'1.2-2' }}%
+                </span>
+              </div>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
+  </div>
+</div>

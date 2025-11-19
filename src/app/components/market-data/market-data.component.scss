@@ -1,0 +1,282 @@
+// src/app/components/market-data/market-data.component.scss
+.market-data-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  
+  .market-header {
+    text-align: center;
+    margin-bottom: 30px;
+    
+    h1 {
+      color: #333;
+      margin-bottom: 8px;
+    }
+    
+    p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+  }
+  
+  .search-section {
+    margin-bottom: 30px;
+    
+    .search-form {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      
+      .search-field {
+        flex: 1;
+      }
+    }
+  }
+  
+  .market-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    
+    @media (max-width: 1024px) {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .stocks-list-section {
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      padding: 40px 0;
+    }
+    
+    .stocks-table {
+      border-radius: 8px;
+      overflow: hidden;
+      
+      .stock-symbol {
+        cursor: pointer;
+        
+        strong {
+          display: block;
+          color: #333;
+        }
+        
+        .company-name {
+          font-size: 0.8rem;
+          color: #666;
+        }
+      }
+      
+      .price-display {
+        .current-price {
+          display: block;
+          font-weight: bold;
+          color: #333;
+        }
+        
+        .price-change {
+          font-size: 0.9rem;
+          font-weight: 500;
+          
+          &.positive {
+            color: #4caf50;
+          }
+          
+          &.negative {
+            color: #f44336;
+          }
+        }
+      }
+    }
+  }
+  
+  .stock-details-section {
+    .details-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      
+      h2 {
+        margin: 0;
+        color: #333;
+      }
+      
+      .sector-badge {
+        background-color: #e3f2fd;
+        color: #1976d2;
+        padding: 4px 12px;
+        border-radius: 16px;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+    }
+    
+    .chart-container {
+      height: 400px;
+      padding: 20px 0;
+      
+      .chart-wrapper {
+        height: 100%;
+      }
+      
+      .no-data {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: #666;
+        
+        mat-icon {
+          font-size: 48px;
+          width: 48px;
+          height: 48px;
+          margin-bottom: 16px;
+          opacity: 0.5;
+        }
+      }
+    }
+    
+    .predictions-container {
+      padding: 20px 0;
+      
+      .predictions-list {
+        display: grid;
+        gap: 16px;
+      }
+      
+      .prediction-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        border-left: 4px solid #3f51b5;
+        
+        .prediction-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 12px;
+          
+          .horizon {
+            font-weight: bold;
+            color: #333;
+          }
+          
+          .confidence {
+            font-size: 0.9rem;
+            color: #666;
+          }
+        }
+        
+        .prediction-body {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          
+          .predicted-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+          }
+          
+          .trend {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-weight: 500;
+            
+            &.positive {
+              background-color: #e8f5e8;
+              color: #4caf50;
+            }
+            
+            &.negative {
+              background-color: #ffebee;
+              color: #f44336;
+            }
+            
+            &.neutral {
+              background-color: #f5f5f5;
+              color: #666;
+            }
+          }
+        }
+      }
+      
+      .no-data {
+        text-align: center;
+        color: #666;
+        padding: 40px 0;
+        
+        mat-icon {
+          font-size: 48px;
+          width: 48px;
+          height: 48px;
+          margin-bottom: 16px;
+          opacity: 0.5;
+        }
+      }
+    }
+    
+    .info-container {
+      padding: 20px 0;
+      
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+      }
+      
+      .info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        
+        label {
+          font-weight: 500;
+          color: #666;
+          font-size: 0.9rem;
+        }
+        
+        span {
+          color: #333;
+          font-size: 1rem;
+          
+          &.positive {
+            color: #4caf50;
+          }
+          
+          &.negative {
+            color: #f44336;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .market-data-container {
+    padding: 16px;
+    
+    .search-section {
+      .search-form {
+        flex-direction: column;
+      }
+    }
+    
+    .market-content {
+      gap: 20px;
+    }
+  }
+}

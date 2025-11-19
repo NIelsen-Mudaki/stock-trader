@@ -1,0 +1,41 @@
+<!-- src/app/components/navbar/navbar.component.html -->
+<mat-toolbar color="primary" class="navbar">
+  <div class="navbar-container">
+    <!-- Logo/Brand -->
+    <div class="brand" routerLink="/">
+      <mat-icon>trending_up</mat-icon>
+      <span>NSE Trader</span>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="nav-links">
+      <a mat-button routerLink="/" routerLinkActive="active-link">Home</a>
+      
+      <ng-container *ngIf="currentUser; else authLinks">
+        <a mat-button routerLink="/market" routerLinkActive="active-link">Market Data</a>
+        <a mat-button routerLink="/profile" routerLinkActive="active-link">Profile</a>
+        
+        <!-- User Menu -->
+        <button mat-button [matMenuTriggerFor]="userMenu">
+          <mat-icon>account_circle</mat-icon>
+          {{ currentUser.first_name }}
+        </button>
+        <mat-menu #userMenu="matMenu">
+          <button mat-menu-item routerLink="/profile">
+            <mat-icon>person</mat-icon>
+            Profile
+          </button>
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            Logout
+          </button>
+        </mat-menu>
+      </ng-container>
+
+      <ng-template #authLinks>
+        <a mat-button routerLink="/login" routerLinkActive="active-link">Login</a>
+        <a mat-button routerLink="/register" routerLinkActive="active-link">Register</a>
+      </ng-template>
+    </div>
+  </div>
+</mat-toolbar>

@@ -1,0 +1,90 @@
+<!-- src/app/components/landing/landing.component.html -->
+<div class="landing-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Trade Kenyan Stocks with Confidence</h1>
+        <p>Advanced trading platform with machine learning predictions for the Nairobi Securities Exchange</p>
+        <div class="hero-actions">
+          <button mat-raised-button color="primary" routerLink="/register" class="cta-button">
+            Start Trading
+          </button>
+          <button mat-stroked-button color="primary" routerLink="/market">
+            Explore Market
+          </button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <mat-icon class="hero-icon">analytics</mat-icon>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <h2>Why Choose NSE Trader?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <mat-icon>trending_up</mat-icon>
+          <h3>Real-time Data</h3>
+          <p>Get live NSE stock prices and market movements as they happen</p>
+        </div>
+        <div class="feature-card">
+          <mat-icon>psychology</mat-icon>
+          <h3>AI Predictions</h3>
+          <p>Machine learning models to help you make informed trading decisions</p>
+        </div>
+        <div class="feature-card">
+          <mat-icon>security</mat-icon>
+          <h3>Secure Trading</h3>
+          <p>Bank-level security for all your transactions and personal data</p>
+        </div>
+        <div class="feature-card">
+          <mat-icon>insights</mat-icon>
+          <h3>Advanced Analytics</h3>
+          <p>Comprehensive charts and technical indicators for market analysis</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Stocks Section -->
+  <section class="stocks-section">
+    <div class="container">
+      <h2>Featured Stocks</h2>
+      <div class="stocks-grid" *ngIf="!isLoading; else loading">
+        <div class="stock-card" *ngFor="let stock of featuredStocks">
+          <div class="stock-header">
+            <h3>{{ stock.symbol }}</h3>
+            <span class="stock-name">{{ stock.company_name }}</span>
+          </div>
+          <div class="stock-price">
+            <span class="price">KES {{ stock.current_price | number:'1.2-2' }}</span>
+            <span class="change" [class]="getChangeColor(stock.percent_change || 0)">
+              {{ (stock.percent_change || 0) >= 0 ? '+' : '' }}{{ stock.percent_change | number:'1.2-2' }}%
+            </span>
+          </div>
+        </div>
+      </div>
+      
+      <ng-template #loading>
+        <div class="loading-spinner">
+          <mat-spinner diameter="40"></mat-spinner>
+        </div>
+      </ng-template>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Start Your Trading Journey?</h2>
+      <p>Join thousands of traders who trust our platform for their NSE investments</p>
+      <button mat-raised-button color="accent" routerLink="/register">
+        Create Free Account
+      </button>
+    </div>
+  </section>
+</div>

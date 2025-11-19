@@ -1,0 +1,295 @@
+// src/app/components/auth/login/login.component.scss
+// src/app/components/auth/register/register.component.scss
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 500px;
+  
+  mat-card {
+    padding: 0;
+    
+    mat-card-header {
+      background-color: #3f51b5;
+      color: white;
+      padding: 24px;
+      border-radius: 4px 4px 0 0;
+      
+      mat-card-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+      }
+      
+      mat-card-subtitle {
+        color: rgba(255, 255, 255, 0.8);
+        margin: 8px 0 0 0;
+      }
+    }
+    
+    mat-card-content {
+      padding: 24px;
+    }
+    
+    mat-card-actions {
+      padding: 16px 24px 24px;
+      margin: 0;
+    }
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-field {
+  margin-bottom: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.auth-button {
+  height: 48px;
+  font-size: 16px;
+  
+  mat-spinner {
+    margin: 0 auto;
+  }
+}
+
+.auth-links {
+  text-align: center;
+  
+  p {
+    margin: 0;
+    color: #666;
+    
+    a {
+      color: #3f51b5;
+      text-decoration: none;
+      font-weight: 500;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .auth-card {
+    max-width: 100%;
+  }
+}
+        }
+      }
+      
+      .hero-image {
+        img {
+          width: 100%;
+          height: auto;
+        }
+      }
+    }
+    
+    .features-section {
+      padding: 60px 0;
+      background-color: #fafafa;
+      
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        
+        h2 {
+          text-align: center;
+          font-size: 2rem;
+          margin-bottom: 40px;
+        }
+        
+        .features-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 30px;
+          
+          .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            
+            mat-icon {
+              font-size: 48px;
+              color: #3f51b5;
+              margin-bottom: 16px;
+            }
+            
+            h3 {
+              font-size: 1.5rem;
+              margin-bottom: 12px;
+            }
+            
+            p {
+              color: #666;
+              line-height: 1.6;
+            }
+          }
+        }
+      }
+    }
+
+
+//Shared auth styles
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 20px;
+  background-color: #f5f5f5;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 500px;
+  
+  mat-card {
+    padding: 0;
+    
+    mat-card-header {
+      background-color: #3f51b5;
+      color: white;
+      padding: 24px;
+      border-radius: 4px 4px 0 0;
+      
+      mat-card-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+      }
+      
+      mat-card-subtitle {
+        color: rgba(255, 255, 255, 0.8);
+        margin: 8px 0 0 0;
+      }
+    }
+    
+    mat-card-content {
+      padding: 24px;
+    }
+    
+    mat-card-actions {
+      padding: 16px 24px 24px;
+      margin: 0;
+    }
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-field {
+  margin-bottom: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.auth-button {
+  height: 48px;
+  font-size: 16px;
+  
+  mat-spinner {
+    margin: 0 auto;
+  }
+}
+
+.auth-links {
+  text-align: center;
+  
+  p {
+    margin: 0;
+    color: #666;
+    
+    a {
+      color: #3f51b5;
+      text-decoration: none;
+      font-weight: 500;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .auth-card {
+    max-width: 100%;
+  }
+}
+
+
+    .testimonials-section {
+      padding: 60px 0;
+      
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 20px;
+        
+        h2 {
+          text-align: center;
+          font-size: 2rem;
+          margin-bottom: 40px;
+        }
+        
+        .testimonial-card {
+          background: #f5f5f5;
+          padding: 30px;
+          border-radius: 8px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+          margin-bottom: 30px;
+          
+          p {
+            font-style: italic;
+            color: #444;
+            margin-bottom: 20px;
+          }
+          
+          .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            
+            img {
+              width: 50px;
+              height
